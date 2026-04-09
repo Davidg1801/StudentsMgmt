@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="StudentsMgmt.ConsoleApp/StudentsMgmt.ConsoleApp.csproj" />
+  <Project Path="StudentsMgmt.Core/StudentsMgmt.Core.csproj" />
+  <Project Path="StudentsMgmt.Infrastructure/StudentsMgmt.Infrastructure.csproj" />
+</Solution>
