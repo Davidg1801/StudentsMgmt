@@ -8,10 +8,10 @@ public class InMemoryRepository : IStudentRepository
 
     void IStudentRepository.Add(Student student) => _students.Add(student);
 
-    void IStudentRepository.Delete(int id) => _students.RemoveAll(s => s.Id == id);
+    void IStudentRepository.Delete(Guid uuid) => _students.RemoveAll(s => s.Uuid == uuid);
 
     IEnumerable<Student> IStudentRepository.GetAll() => _students;
-    Student? IStudentRepository.GetById(int id) => _students.FirstOrDefault(s => s.Id == id);
+    Student? IStudentRepository.GetById(Guid uuid) => _students.FirstOrDefault(s => s.Uuid == uuid);
 
     void IStudentRepository.Load()
     {

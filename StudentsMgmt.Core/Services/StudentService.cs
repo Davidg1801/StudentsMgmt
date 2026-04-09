@@ -13,9 +13,9 @@ public class StudentService
     {
         _repository = repository;
     }
-    public void AddStudent(string name)
+    public void AddStudent(Guid uuid, string name)
     {
-        var newStudent = Student.CreateStudent(name);
+        var newStudent = Student.CreateStudent(uuid, name);
         _repository.Add(newStudent);
     }
 
@@ -25,18 +25,18 @@ public class StudentService
         return _repository.GetAll();
     }
 
-    public void DeleteStudent(int id)
+    public void DeleteStudent(Guid uuid)
     {
         //var student = _students.FirstOrDefault(s => s.Id == id);
-        var student = _repository.GetById(id);
+        var student = _repository.GetById(uuid);
         if (student != null)
         {
-            _repository.Delete(id);
+            _repository.Delete(uuid);
         }
     }
 
-    public Student? GetStudent(int id)
+    public Student? GetStudent(Guid uuid)
     {
-        return _repository.GetById(id);
+        return _repository.GetById(uuid);
     }
 }

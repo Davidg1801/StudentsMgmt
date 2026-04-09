@@ -22,27 +22,32 @@ public class PostgresRepository : IStudentRepository
         string studentJson = JsonSerializer.Serialize(student);
 
         using var command = new NpgsqlCommand(
-            "INSERT INTO Students (Id, Data) VALUES (@id, @data::jsonb)", connection
+            "INSERT INTO Students (Uuid, Data) VALUES (@uuid, @data::jsonb)", connection
         );
-        command.Parameters.AddWithValue("id", student.Id);
+        command.Parameters.AddWithValue("uuid", student.Uuid);
         command.Parameters.AddWithValue("data", studentJson);
         command.ExecuteNonQuery();
     }
 
-    void IStudentRepository.Delete(int id)
+    void IStudentRepository.Delete(Guid uuid)
     {
         using var connection = new NpgsqlConnection(_connectionString);
         connection.Open();
 
         using var command = new NpgsqlCommand(
-            "DELETE FROM Students WHERE Id = @id", connection
+            "DELETE FROM Students WHERE Uuid = @uuid", connection
         );
-        command.Parameters.AddWithValue("id", id);
+        command.Parameters.AddWithValue("uuid", uuid);
         command.ExecuteNonQuery();
     }
 
     IEnumerable<Student> IStudentRepository.GetAll()
     {
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
         var students = new List<Student>();
         using var connection = new NpgsqlConnection(_connectionString);
         connection.Open();
@@ -53,22 +58,22 @@ public class PostgresRepository : IStudentRepository
         using var read = command.ExecuteReader();
         while (read.Read())
         {
-            var student = JsonSerializer.Deserialize<Student>(read.GetString(0));
+            var student = JsonSerializer.Deserialize<Student>(read.GetString(0), options);
             if (student != null)
                 students.Add(student);
         }
         return students;
     }
 
-    Student? IStudentRepository.GetById(int id)
+    Student? IStudentRepository.GetById(Guid uuid)
     {
         using var connection = new NpgsqlConnection(_connectionString);
         connection.Open();
 
         using var command = new NpgsqlCommand(
-            "SELECT Data FROM Students where Id = @id", connection
+            "SELECT Data FROM Students where Uuid = @uuid", connection
         );
-        command.Parameters.AddWithValue("id", id);
+        command.Parameters.AddWithValue("uuid", uuid);
         using var read = command.ExecuteReader();
         if (read.Read())
         {

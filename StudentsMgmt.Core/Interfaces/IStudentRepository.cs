@@ -5,9 +5,9 @@ public interface IStudentRepository
 {
     IEnumerable<Student> GetAll();
 
-    Student? GetById(int id);
+    Student? GetById(Guid uuid);
     void Add(Student student);
-    void Delete(int id);
+    void Delete(Guid uuid);
     public void Save();
     public void Load();
 }
