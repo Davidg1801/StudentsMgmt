@@ -17,7 +17,7 @@ public class DatabaseMigrator
         connection.Open();
 
         string script = @"CREATE TABLE IF NOT EXISTS Students(
-            Id UUID PRIMARY KEY,
+            Uuid UUID PRIMARY KEY,
             Data JSONB NOT NULL
         );";
 
