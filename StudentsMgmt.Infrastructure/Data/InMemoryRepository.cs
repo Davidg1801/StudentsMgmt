@@ -1,6 +1,6 @@
 ﻿using StudentsMgmt.Core.Entities;
 using StudentsMgmt.Core.Interfaces;
-namespace StudentsMgmt.Infrastructure;
+namespace StudentsMgmt.Infrastructure.Data;
 
 public class InMemoryRepository : IStudentRepository
 {

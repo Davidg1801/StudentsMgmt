@@ -1,5 +1,5 @@
 ﻿using StudentsMgmt.Core.Services;
-using StudentsMgmt.Infrastructure;
+using StudentsMgmt.Infrastructure.Data;
 using StudentsMgmt.Core.Interfaces;
 namespace StudentsMgmt.ConsoleApp;
 
