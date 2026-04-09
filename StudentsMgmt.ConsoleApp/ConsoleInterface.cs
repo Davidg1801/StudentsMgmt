@@ -109,17 +109,18 @@ public class ConsoleInterface
         while (!exit)
         {
             Console.Clear();
-            ListStudentsComponent();
-            Console.WriteLine("Podaj UuiD studenta którego chcesz usunąć?");
-            Console.WriteLine($"ID: {studentId}");
+            ListStudentsComponent(studentId.ToString(), out string toDelStudentId);
+            Console.WriteLine("Podaj UUID studenta którego chcesz usunąć?");
+            Console.WriteLine($"UUID: {studentId}");
             ConsoleKeyInfo keyInfo = Console.ReadKey(true);
             if (keyInfo.Key == ConsoleKey.Enter && studentId.ToString().Length > 0)
             {
-                if (Guid.TryParse(studentId.ToString(), out Guid parsedGuid))
+                if (Guid.TryParse(toDelStudentId.ToString(), out Guid parsedGuid))
                 {
                     var student = _studentService.GetStudent(parsedGuid);
                     if (student != null)
                     {
+                        Console.WriteLine($"Czy na pewno chcesz usunac studenta (UUID: {student.Uuid} : Name: {student.Name})?");
                         AcceptOrCancelComponent(
                             onAccept: () =>
                             {
@@ -191,8 +192,29 @@ public class ConsoleInterface
         var students = _studentService.GetAllStudents();
         foreach (var student in students)
         {
-            Console.WriteLine($"\t ID: {student.Uuid} \t: Name: {student.Name}");
+            Console.WriteLine($"\t UUID: {student.Uuid} \t: Name: {student.Name}");
         }
+        if (!students.Any())
+        {
+            Console.WriteLine("Brak studentow");
+        }
+    }
+
+    public void ListStudentsComponent(string uuid, out string firstUuid)
+    {
+
+        Console.WriteLine("--- LISTA STUDENTÓW ---");
+        Console.WriteLine("-----------------------");
+        var students = _studentService.GetAllStudents();
+        var filteredStudents = students.Where(s => string.IsNullOrEmpty(uuid) || s.Uuid.ToString().Contains(uuid, StringComparison.Ordinal)).ToList();
+        foreach (var student in filteredStudents)
+        {
+            Console.WriteLine($"\t UUID: {student.Uuid} \t: Name: {student.Name}");
+        }
+        if (filteredStudents.Count() == 1)
+            firstUuid = filteredStudents.First().Uuid.ToString();
+        else
+            firstUuid = "";
         if (!students.Any())
         {
             Console.WriteLine("Brak studentow");
