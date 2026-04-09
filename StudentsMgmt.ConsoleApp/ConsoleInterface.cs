@@ -124,7 +124,7 @@ public class ConsoleInterface
                         AcceptOrCancelComponent(
                             onAccept: () =>
                             {
-                                _studentService.DeleteStudent(Guid.Parse(studentId.ToString()));
+                                _studentService.DeleteStudent(parsedGuid);
                                 Console.WriteLine("\nStudent został usunięty");
                                 Thread.Sleep(1000);
                                 studentId.Clear();
@@ -215,6 +215,10 @@ public class ConsoleInterface
             firstUuid = filteredStudents.First().Uuid.ToString();
         else
             firstUuid = "";
+        if (!filteredStudents.Any() && students.Any())
+        {
+            Console.WriteLine("Brak studentow o podanym UUID");
+        }
         if (!students.Any())
         {
             Console.WriteLine("Brak studentow");
