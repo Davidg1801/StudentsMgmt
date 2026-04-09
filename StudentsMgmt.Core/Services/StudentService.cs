@@ -13,9 +13,9 @@ public class StudentService
     {
         _repository = repository;
     }
-    public void AddStudent(Guid uuid, string name)
+    public void AddStudent(string name)
     {
-        var newStudent = Student.CreateStudent(uuid, name);
+        var newStudent = Student.CreateStudent(name);
         _repository.Add(newStudent);
     }
 

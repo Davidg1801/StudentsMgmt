@@ -110,20 +110,20 @@ public class ConsoleInterface
         {
             Console.Clear();
             ListStudentsComponent();
-            Console.WriteLine("Podaj ID studenta którego chcesz usunąć?");
+            Console.WriteLine("Podaj UuiD studenta którego chcesz usunąć?");
             Console.WriteLine($"ID: {studentId}");
             ConsoleKeyInfo keyInfo = Console.ReadKey(true);
             if (keyInfo.Key == ConsoleKey.Enter && studentId.ToString().Length > 0)
             {
-                if (int.TryParse(studentId.ToString(), out int id))
+                if (Guid.TryParse(studentId.ToString(), out Guid parsedGuid))
                 {
-                    var student = _studentService.GetStudent(id);
+                    var student = _studentService.GetStudent(parsedGuid);
                     if (student != null)
                     {
                         AcceptOrCancelComponent(
                             onAccept: () =>
                             {
-                                _studentService.DeleteStudent(id);
+                                _studentService.DeleteStudent(Guid.Parse(studentId.ToString()));
                                 Console.WriteLine("\nStudent został usunięty");
                                 Thread.Sleep(1000);
                                 studentId.Clear();
@@ -139,10 +139,16 @@ public class ConsoleInterface
                     }
                     else
                     {
-                        Console.WriteLine($"\nNie znaleziono studenta o ID: {studentId}");
+                        Console.WriteLine($"\nNie znaleziono studenta o Uuid: {studentId}");
                         Thread.Sleep(1000);
                         studentId.Clear();
                     }
+                }
+                else
+                {
+                    Console.WriteLine("\nWpisany tekst nie jest poprawnym formatem UUID!");
+                    Thread.Sleep(1500);
+                    studentId.Clear();
                 }
             }
             else if (keyInfo.Key == ConsoleKey.Escape)
@@ -155,7 +161,7 @@ public class ConsoleInterface
             }
             else
             {
-                if (Char.IsDigit(keyInfo.KeyChar))
+                if (Char.IsLetterOrDigit(keyInfo.KeyChar) || keyInfo.KeyChar == '-')
                 {
                     studentId.Append(keyInfo.KeyChar);
                 }
@@ -185,7 +191,7 @@ public class ConsoleInterface
         var students = _studentService.GetAllStudents();
         foreach (var student in students)
         {
-            Console.WriteLine($"\t ID: {student.Id} \t: Name: {student.Name}");
+            Console.WriteLine($"\t ID: {student.Uuid} \t: Name: {student.Name}");
         }
         if (!students.Any())
         {

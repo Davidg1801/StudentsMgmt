@@ -11,11 +11,10 @@ public class Student
         this.Name = name;
     }
 
-    public static Student CreateStudent(Guid uuid, string name)
+    public static Student CreateStudent(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Imie nie moze byc puste");
-        return new Student(uuid, name);
+        return new Student(Guid.NewGuid(), name);
     }
-
 }
