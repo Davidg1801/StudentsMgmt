@@ -1,0 +1,4 @@
+public interface IAuthorization
+{
+    bool IsAuthorized(HttpContext context);
+}

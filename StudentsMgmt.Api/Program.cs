@@ -6,6 +6,9 @@ using StudentsMgmt.Infrastructure.Data;
 using Scalar.AspNetCore;
 using Sprache;
 using StudentsMgmt.Api.DTOs;
+using StudentsMgmt.Auth.Basic;
+using StudentsMgmt.Auth.Contracts;
+using StudentsMgmt.Api.Services;
 
 namespace StudentsMgmt.Api;
 
@@ -28,6 +31,7 @@ public class Program
 
         builder.Services.AddScoped<IStudentRepository>(provider => new PostgresRepository(_connectionString));
         builder.Services.AddScoped<StudentService>();
+        builder.Services.AddScoped<IAuthorization, AuthService>();
         //IStudentRepository repo = new PostgresRepository(_connectionString);
         //StudentService service = new StudentService(repo);
 
@@ -71,7 +75,8 @@ public class Program
 
             return Results.NoContent();
         })
-        .Produces(StatusCodes.Status204NoContent);
+        .Produces(StatusCodes.Status204NoContent)
+        .AddEndpointFilter<BasicAuthorizationFilter>();
         app.Run();
     }
 }

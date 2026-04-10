@@ -15,6 +15,8 @@
   <ItemGroup>
     <ProjectReference Include="..\StudentsMgmt.Infrastructure\StudentsMgmt.Infrastructure.csproj" />
     <ProjectReference Include="..\StudentsMgmt.Core\StudentsMgmt.Core.csproj" />
+    <ProjectReference Include="..\StudentsMgmt.Auth.Contracts\StudentsMgmt.Auth.Contracts.csproj" />
+    <ProjectReference Include="..\StudentsMgmt.Auth.Basic\StudentsMgmt.Auth.Basic.csproj" />
   </ItemGroup>
 
 </Project>

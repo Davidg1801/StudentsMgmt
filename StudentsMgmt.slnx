@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="StudentsMgmt.Api/StudentsMgmt.Api.csproj" />
+  <Project Path="StudentsMgmt.Auth.Basic/StudentsMgmt.Auth.Basic.csproj" />
+  <Project Path="StudentsMgmt.Auth.Contracts/StudentsMgmt.Auth.Contracts.csproj" />
   <Project Path="StudentsMgmt.ConsoleApp/StudentsMgmt.ConsoleApp.csproj" />
   <Project Path="StudentsMgmt.Core/StudentsMgmt.Core.csproj" />
   <Project Path="StudentsMgmt.Infrastructure/StudentsMgmt.Infrastructure.csproj" />
