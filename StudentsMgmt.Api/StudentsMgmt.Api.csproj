@@ -17,6 +17,7 @@
     <ProjectReference Include="..\StudentsMgmt.Core\StudentsMgmt.Core.csproj" />
     <ProjectReference Include="..\StudentsMgmt.Auth.Contracts\StudentsMgmt.Auth.Contracts.csproj" />
     <ProjectReference Include="..\StudentsMgmt.Auth.Basic\StudentsMgmt.Auth.Basic.csproj" />
+    <ProjectReference Include="..\StudentsMgmt.Auth.Jwt\StudentsMgmt.Auth.Jwt.csproj" />
   </ItemGroup>
 
 </Project>
