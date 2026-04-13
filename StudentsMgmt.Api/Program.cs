@@ -9,6 +9,7 @@ using StudentsMgmt.Api.DTOs;
 using StudentsMgmt.Auth.Basic;
 using StudentsMgmt.Auth.Contracts;
 using StudentsMgmt.Api.Services;
+using StudentsMgmt.Auth.Jwt;
 
 namespace StudentsMgmt.Api;
 
@@ -55,7 +56,8 @@ public class Program
             var students = service.GetAllStudents();
             var response = students.Select(s => new StudentResponse(s.Uuid, s.Name));
             return TypedResults.Ok(response);
-        });
+        })
+        .AddEndpointFilter<JwtAuthorizationFilter>();
 
         app.MapPost("/api/students", IResult (CreateStudentRequest request, StudentService service) =>
         {

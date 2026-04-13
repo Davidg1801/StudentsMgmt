@@ -9,8 +9,4 @@ public class AuthService : IAuthorization
         return (username == "admin" && password == "admin");
     }
 
-    public bool ValidateToken(string token)
-    {
-        return true;
-    }
 }

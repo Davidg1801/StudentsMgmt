@@ -1,0 +1,17 @@
+using System.ComponentModel;
+using StudentsMgmt.Api.DTOs;
+
+namespace StudentsMgmt.Api.Endpoints;
+
+public static class AuthEndpoints
+{
+    public static void MapAuthEndpoints(this IEndpointRouleBuilder app)
+    {
+        var group = app.MapGroup("api/auth");
+
+        group.MapPost("authenticate", (LoginRequest request, AuthService authService) =>
+        {
+
+        });
+    }
+}
